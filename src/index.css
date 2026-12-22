@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-charcoal: #121417;
+  --color-charcoal-soft: #171A1F;
+  --color-slate-dark: #23272E;
+  --color-silver: #C5C9CE;
+  --color-silver-muted: #8E959E;
+  --color-crisp: #F8F9FA;
+  --color-copy: #9CA3AF;
+}
+
+@layer base {
+  html {
+    background-color: #121417;
+    color: #F8F9FA;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: #121417;
+    color: #F8F9FA;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #C5C9CE;
+    outline-offset: 2px;
+  }
+}
+
+.metallic-text {
+  background: linear-gradient(135deg, #F8F9FA 0%, #C5C9CE 52%, #8E959E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.metallic-surface {
+  background: linear-gradient(135deg, #F8F9FA 0%, #D9DCE0 50%, #B4B9C0 100%);
+}
+
+.metallic-surface:hover {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E5E7EB 50%, #C5C9CE 100%);
+}
+
+.metallic-border-card {
+  position: relative;
+  background-color: #23272E;
+  border: 1px solid rgba(197, 201, 206, 0.15);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.72);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.metallic-border-card:hover {
+  border-color: rgba(197, 201, 206, 0.32);
+  box-shadow: 0 24px 48px -22px rgba(0, 0, 0, 0.85);
+}
+
+.metallic-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.metallic-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(248, 249, 250, 0.05) 45%,
+    rgba(248, 249, 250, 0.09) 50%,
+    transparent 75%
+  );
+  transform: translateX(-110%);
+  transition: transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.metallic-sheen:hover::after {
+  transform: translateX(110%);
+}
+
+.ambient-charcoal {
+  background-color: #121417;
+  background-image:
+    radial-gradient(ellipse 68% 45% at 78% 12%, rgba(197, 201, 206, 0.075) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 40% at 15% 48%, rgba(142, 149, 158, 0.045) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 35% at 55% 92%, rgba(197, 201, 206, 0.05) 0%, transparent 70%);
+}
+
+.silver-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(197, 201, 206, 0.25) 20%,
+    rgba(197, 201, 206, 0.25) 80%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .metallic-border-card,
+  .metallic-sheen::after {
+    transition: none;
+  }
+  .metallic-sheen:hover::after {
+    transform: translateX(-110%);
+  }
+}
+
+/* Clean Print-to-PDF Styling */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body,
+  .ambient-charcoal {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #121417 !important;
+    font-size: 10pt;
+  }
+
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  .metallic-text {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    color: #121417 !important;
+  }
+
+  .metallic-border-card,
+  section {
+    background: #FFFFFF !important;
+    border-color: #D1D5DB !important;
+    box-shadow: none !important;
+    color: #121417 !important;
+    break-inside: avoid;
+  }
+
+  main,
+  section {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  p,
+  li,
+  span,
+  a {
+    color: #1F2937 !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #121417 !important;
+  }
+}
